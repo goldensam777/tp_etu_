@@ -1,5 +1,20 @@
-import pytest 
-from gestnotes.notes import valider_note, moyenne_ponderee #importation des fonction que l'on veut utiliser
+import pytest
+
+from gestnotes.notes import mention
+from gestnotes.notes import valider_note, moyenne_ponderee  # imports des fonctions que l'on veut utiliser
+
+@pytest.mark.parametrize("moyenne, attendu", [
+    (9.99, "Ajourné"),
+    (10, "Passable"),
+    (11.99, "Passable"),
+    (12, "Assez bien"),
+    (13.99, "Assez bien"),
+    (14, "Bien"),
+    (15.99, "Bien"),
+    (16, "Très bien"),
+])
+def test_mention_aux_valeurs_limites(moyenne, attendu):
+    assert mention(moyenne) == attendu
 
 #R1: validation d'un note 
 
@@ -96,3 +111,4 @@ def test_plusieurs_notes_avec_un_seul_coef():
 def test_moyenne_ponderee_arrondie_2():
     assert moyenne_ponderee([10, 11, 12], [1, 2, 3]) == 11.5
     #verifie que la moyenne pondérée est arrondie à deux chiffres après la virgule
+
