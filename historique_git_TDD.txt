@@ -1,0 +1,6 @@
+﻿f0aebd4 TDD refactoring : constante et docstring
+8bc29fa TDD cycle 4 : validation R1 des deux notes
+a280627 TDD cycle 3 : meilleure des deux notes
+061f69b TDD cycle 2 : sans rattrapage, note S1 conservee
+574a4f2 TDD cycle 1 : refus si note S1 >= 10
+f897c02 Etat initial
