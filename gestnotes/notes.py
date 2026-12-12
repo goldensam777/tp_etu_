@@ -11,7 +11,7 @@ def valider_note(note):
     0 et 20, bornes incluses. Sinon, une ValueError est levée.
     """
     if isinstance(note, bool) or not isinstance(note, (int, float)):
-        raise TypeError("Une note doit être un nombre")
+        raise ValueError("Une note doit être un nombre")
     if not (NOTE_MIN <= note < NOTE_MAX):
         raise ValueError(f"Note hors limites : {note}")
     return note
